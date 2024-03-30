@@ -8,7 +8,7 @@ Versioning is todo, copying old config files may therefore break it.
 
 You can change the layout now in _controls.json_, if you want to.
 
-```json
+```jsonc
 {
   // You don't have to bind all the buttons there.
   // Emulator will show the missing keybind message
@@ -111,7 +111,7 @@ Not implemented yet, no parameters there
 
 ## logging.json
 
-```json
+```jsonc
 {
   // Log output
   // Possible values:
