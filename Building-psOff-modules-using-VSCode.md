@@ -1,9 +1,9 @@
-# Building psOff modules using VSCode
+## Building psOff modules using VSCode
 
 > [!WARNING]
 > This guide assuming that you have all the Vulkan/MSVC/Clang stuff installed. If you don't have it follow [the first two steps here](https://github.com/SysRay/psOff_public/wiki/Building-psOff-from-scratch) and then return to this guide.
 
-## Preparing the environment
+### Preparing the environment
 
 When you open psOff repository with VSCode for the first time, it will show you the notification about installing recommended extensions. You should click `Show Recommenadtions` there.
 
@@ -49,3 +49,7 @@ You can add these command to `Pinned Commands` list and use them there:
 ![319100276-1b83e2ed-d570-437a-bb2b-8b3ccd3cf084](https://github.com/SysRay/psOff_public/assets/48695846/a26b769b-a574-476a-b8a2-04597edbd992)
 
 In fact, the only button you need is `Install`. When you press it, cmake will configure the project, build it and then copy ready to use files to `_build/_Install` directory.
+
+---
+author: [igor](https://github.com/igor725)
+---
