@@ -1,46 +1,51 @@
-## Building from scratch
+# Building psOff modules using VSCode
 
-**TL;DR**: If you know yml code, then just check out the [GitHub action workflow](https://github.com/SysRay/psOff_public/blob/main/.github/workflows/build.yml)
+> [!WARNING]
+> This guide assuming that you have all the Vulkan/MSVC/Clang stuff installed. If you don't have it follow [the first two steps here](https://github.com/SysRay/psOff_public/wiki/Building-psOff-from-scratch) and then return to this guide.
 
-* Step 1:
-Setting up the environment
+## Preparing the environment
 
-First things first, you need to download [Git](https://git-scm.com/download/win), [Visual Studio 2022](https://visualstudio.microsoft.com/downloads/) or its [Build Tools package](https://aka.ms/vs/17/release/vs_BuildTools.exe), both are fine. The last thing you need is [VulkanSDK](https://vulkan.lunarg.com/sdk/home), on this site you should click on _VulkanSDK-x.x.xxx.x-Installer.exe_ link, then just run the said installer and install it without any changes in its options.
+When you open psOff repository with VSCode for the first time, it will show you the notification about installing recommended extensions. You should click `Show Recommenadtions` there.
 
-   - Step 1.2: Visual Studio installation
+![318287472-cf68c43d-880e-455d-861f-e79dd5fbc346](https://github.com/SysRay/psOff_public/assets/48695846/02be4035-fec0-429a-90c4-c7b244144645)
 
-When you click on the installer's exe you'll see a window with a bunch of checkboxes. You need to check Desktop development with C++ on the left pane, and then C++ Clang tools for Windows on the right pane, now you all set! Just click the install button and wait for the process to finish.
+If you missed this notification, then press `Ctrl+Shift+P` and type `Focus on Workspace Recommendations View` and perss this button.
 
-* Step 2: Clone the psOff repo
+![318287529-0f880db8-99d3-45a8-bf58-ffd670c83ae7](https://github.com/SysRay/psOff_public/assets/48695846/dda87eb3-8e54-4cda-805a-362c46290463)
 
-Open any folder you want (I personally prefer %USERPROFILE%\Documents\GitHub) then hold Shift and click RMB on the empty space in this folder. In the new context menu, click "Open in Terminal". Type in the following command: 
-`git.exe clone --recurse-submodules https://github.com/SysRay/psOff_public.git`
+Now you'll see the sidebar with all the recommended extensions, you should install all of them. Or just press the `Install Workspace Recommended Extensions` button above, the one with the cloud icon.
 
-* Step 3: Building the emulator
+![318287782-f26d29ef-6d83-4dcd-9b6d-54a123f1730f](https://github.com/SysRay/psOff_public/assets/48695846/3cb3e9f2-aae9-4449-ad1d-ec907b80b645)
 
-   - Step 3.1: Configure the project
+It is recommended to restart the VSCode after you finish installing all the recommended extensions.
 
-Type this into your terminal window: 
-`cmake.exe -S. -B_build/_Release -GNinja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=_build/_Install -DCMAKE_C_COMPILER=clang-cl.exe -DCMAKE_CXX_COMPILER=clang-cl.exe`
- wait 'til it finishes. There shouldn't be any errors.
+All you have to do now is switch the default compiler to `clang-cl` if it didn't set automatically and set build target to Release.
 
-   - Step 3.2: Build the project
+![319095888-07a06620-e44a-4ab9-a98d-d44abd770551](https://github.com/SysRay/psOff_public/assets/48695846/f50b4ae4-8978-415f-b830-17bbde9884d9)
+![319095825-4b1c1821-d2b4-459f-905f-b06d057dcd38](https://github.com/SysRay/psOff_public/assets/48695846/ca34729d-ac26-4f35-a336-242e4b91e0d6)
 
-And now type this: 
-`cmake.exe --build _build/_Release -j4` This process could take a while. If you see any red text, then you probably missed something. Ask for help on out discord server.
+Make sure the CMake Extension uses it too:
 
-   - Step 3.3: Copying libs
+![319096221-d801a28f-8e57-4c1a-9c66-f45861b78e7f](https://github.com/SysRay/psOff_public/assets/48695846/5a74564e-1c77-42bb-aa17-8de52734eab1)
 
-Finally, type this command: 
-`cmake.exe --install _build/_Release`
- Its execution usually takes under 2 or 3 seconds
+> [!WARNING]
+> You won't be able to build the Debug version of emulator, you should switch CMake target to Release. But worry not, this target already uses debug symbols the only thing you should do to improve your debugging experience - disable compiler optimizations, open the main `CMakeLists.txt` file and change `CMAKE_CXX_FLAGS_RELEASE` flag `-Ofast` to `-O0`.
+>
+> ![0ba33d03-31c7-4b36-814d-df8b5dd90545](https://github.com/SysRay/psOff_public/assets/48695846/0b137389-0cd5-4a76-b040-1e091f8ac98c)
 
-   - Step 3.4: Obtaining executable
+> ![525039ee-97e5-48d1-8aef-411e78c26466](https://github.com/SysRay/psOff_public/assets/48695846/5ff4fff5-101e-4364-b8f1-348fe7ea5166)
 
-If you believe that you did everything right, then all you have to do is get the executable binary somewhere. You can use the [latest GitHub release](https://github.com/SysRay/psOff_public/releases) for this purpose and hope that it will run with the libraries you just built. When you download the archive with the latest release, open it and copy emulator.exe from it to your emulator folder to the following path: psOff_public/_build/_Install.
+If you reading this, it seems you all set! So now you can use VSCode to build psOff modules. Just press `Ctrl+Shift+P` and type `CMake Focus` and press `CMake: Focus on Project Status View` then click on the `Configure` button first:
 
-Done! Now you can try to modify the emulator's code and see how it works.
- 
----
-author: [igor](https://github.com/igor725)
----
+![319099796-446c7fb1-a4e7-4b21-8ce5-2a3586e95042](https://github.com/SysRay/psOff_public/assets/48695846/207887f4-417b-449e-ac67-bb51942ac998)
+
+Then the `Build` one:
+
+![319099924-e890e20c-cc88-416c-8549-c55764a0dd88](https://github.com/SysRay/psOff_public/assets/48695846/65e48355-9794-4010-a6b2-97b432123cd7)
+
+
+You can add these command to `Pinned Commands` list and use them there:
+
+![319100276-1b83e2ed-d570-437a-bb2b-8b3ccd3cf084](https://github.com/SysRay/psOff_public/assets/48695846/a26b769b-a574-476a-b8a2-04597edbd992)
+
+In fact, the only button you need is `Install`. When you press it, cmake will configure the project, build it and then copy ready to use files to `_build/_Install` directory.
